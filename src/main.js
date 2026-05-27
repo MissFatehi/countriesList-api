@@ -4,8 +4,8 @@ const APIURL = "/api/countries";
 const countriesEl = document.querySelector("#countries-container");
 const regionSelectionEl = document.querySelector("#Region");
 const searchBoxEl = document.getElementById("searchBox");
-
-
+let filterCountries =[];
+let searchFilter = [];
 
 const getCountries = async ()=>{
     const response = await fetch(`${BASEURL}${APIURL}`,{method:"get"});
@@ -51,11 +51,12 @@ showCountriesList(countriesList);
 
 regionSelectionEl.addEventListener("change", ()=>{
         const selectedItem = regionSelectionEl.value;
-        const filterCountries = countriesList.filter( country =>{ 
+         filterCountries = countriesList.filter( country =>{ 
          if(selectedItem == "All"){return country}
         return country.region === selectedItem;
         }  )
         console.log(filterCountries);
+
         showCountriesList(filterCountries);
 
     })
@@ -64,9 +65,17 @@ regionSelectionEl.addEventListener("change", ()=>{
     // console.log(countriesList);
     const searchText = e.target.value.toLowerCase();
     console.log(searchText);
-    const searchFilter = countriesList.filter(country=>{
+    if(filterCountries){
+      searchFilter = filterCountries.filter(country=>{
       return country?.name?.common.toLowerCase().includes(searchText);
     })
+    }
+    else{
+      searchFilter = countriesList.filter(country=>{
+      return country?.name?.common.toLowerCase().includes(searchText);
+    })
+    }
+  
      console.log(searchFilter);
      showCountriesList(searchFilter);
    })
