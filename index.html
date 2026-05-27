@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="stylesheet" href="./src/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>countries-list</title>
+  </head>
+  <body class="w-screen h-screen dark:bg-bg-body-dark font-Nunito text-[rgb(17, 21, 23)]">
+
+    <div id="app" class="w-full flex flex-col justify-start items-center gap-5">
+
+      <header class="w-full h-20 flex justify-between items-center px-20 bg-bg-box dark:bg-bg-box-dark">
+        <h2 class="text-2xl font-extrabold">Where in the world</h2>
+        <div class="cursor-pointer"><i class="fas fa-moon"></i>Dark Mode</div>
+      </header>
+
+      <main class="w-full flex flex-col gap-6 px-20 ">
+
+        <section class="w-full flex justify-between relative">
+
+          <div class="w-100 h-12 bg-bg-box dark:bg-bg-box-dark flex justify-start items-center gap-5 p-3 rounded-md has-focus-within:outline-2 ">
+            <i class="fas fa-search"></i>
+            <input id="searchBox" type="text" placeholder="Search for a country ..." class="w-full outline-0">
+          </div>
+
+          <!-- <div class="w-10 flex bg-bg-box dark:bg-bg-box-dark">
+            <span>Filter by Region</span>
+            <i class="fas fa-drop-down"></i>
+          </div>
+
+          <ul class="">
+            <li class="">Filter by Region</li>
+            <li class="">Africa</li>
+            <li class="">america</li>
+            <li class="">Asia</li>
+            <li class="">Europe</li>
+            <li class="">Oceania</li>
+          </ul> -->
+
+          <select  name="Region" id="Region" class="min-w-30 bg-bg-box dark:bg-bg-box-dark px-4 rounded-md">
+            <option value="All" class="">Filter by Region</option>
+            <option value="Africa" class="">Africa</option>
+            <option value="America" class="">America</option>
+            <option value="Asia" class="">Asia</option>
+            <option value="Europe" class="">Europe</option>
+            <option value="Oceania" class="">Oceania</option>
+          </select>
+
+        </section>
+
+        <ul id="countries-container"  class="w-full grid grid-cols-4 justify-between gap-x-30 gap-y-12 ">
+        </ul>
+
+      </main>
+
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
